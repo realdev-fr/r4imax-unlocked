@@ -1,6 +1,6 @@
 # R4iMax unlocked : firmware V4.5 sans date d'expiration
 
-> **English summary.** The R4iMax flashcart (`www.r4imax.com`, site now offline) ships a kernel that refuses to work after 2 September 2019 ("Wrong date or firmware expired"). This repository contains the V4.5 kernel with both date checks removed and both anti-tamper checksums fixed, plus a script that rebuilds it from the original `R4.dat`. Tested on a 3DS XL on 26 December 2026. No games or saves included.
+**Français** | [English](README.en.md)
 
 La R4iMax est une carte pour Nintendo DS/3DS dont le site officiel n'existe plus. Son dernier firmware, la V4.5, cesse de fonctionner après le **2 septembre 2019**, et aucune mise à jour n'est disponible. Ce dépôt fournit ce firmware corrigé, qui fonctionne à la date du jour.
 
@@ -111,7 +111,7 @@ Après le déblocage, un jeu refusait encore de se lancer avec ce message. La da
 
 | Contenu | Droits |
 |---|---|
-| `outils/`, `README.md` | [Licence MIT](LICENSE) : réutilisation libre en conservant la mention de l'auteur |
+| `outils/`, `README.md`, `README.en.md` | [Licence MIT](LICENSE) : réutilisation libre en conservant la mention de l'auteur |
 | `SD/` (firmware, même corrigé, menu, thèmes, police, base de codes) | Propriété de leurs auteurs respectifs, **aucune licence accordée** |
 
 Les fichiers de `SD/` sont fournis pour que les cartes déjà achetées continuent de fonctionner après la disparition de l'éditeur. Un ayant droit peut demander leur retrait en ouvrant un [ticket](https://github.com/realdev-fr/r4imax-unlocked/issues).
