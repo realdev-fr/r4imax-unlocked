@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Recrée le R4.dat sans date d'expiration à partir du R4.dat V4.5 d'origine.
 Usage : python3 corriger_R4dat.py R4.dat R4_corrige.dat"""
 import hashlib, sys

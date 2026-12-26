@@ -109,6 +109,11 @@ Après le déblocage, un jeu refusait encore de se lancer avec ce message. La da
 
 ## Licence et avertissement
 
-La [licence MIT](LICENSE) couvre uniquement le script et la documentation. Le firmware et les fichiers du dossier `SD/` restent la propriété de leurs auteurs respectifs. Ils sont fournis pour que les cartes déjà achetées continuent de fonctionner après la disparition de l'éditeur. Un ayant droit peut demander leur retrait en ouvrant un ticket.
+| Contenu | Droits |
+|---|---|
+| `outils/`, `README.md` | [Licence MIT](LICENSE) : réutilisation libre en conservant la mention de l'auteur |
+| `SD/` (firmware, même corrigé, menu, thèmes, police, base de codes) | Propriété de leurs auteurs respectifs, **aucune licence accordée** |
+
+Les fichiers de `SD/` sont fournis pour que les cartes déjà achetées continuent de fonctionner après la disparition de l'éditeur. Un ayant droit peut demander leur retrait en ouvrant un [ticket](https://github.com/realdev-fr/r4imax-unlocked/issues).
 
 Projet indépendant, sans lien avec R4iMax ni Nintendo. À utiliser à ses propres risques, avec des jeux que l'on possède. Analyse réalisée avec l'aide de Claude Code.

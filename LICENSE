@@ -1,3 +1,22 @@
+PORTÉE DE LA LICENCE / LICENSE SCOPE
+
+FR - La licence MIT ci-dessous couvre uniquement le travail original de ce
+dépôt : le dossier outils/, README.md et les fichiers de configuration du dépôt.
+Elle NE couvre PAS le dossier SD/ (R4.dat, y compris sa version corrigée,
+R4iMenu/, thèmes, police, base de codes). Ces fichiers restent la propriété de
+leurs auteurs et ayants droit respectifs. Aucun droit n'est accordé sur eux.
+
+EN - The MIT license below covers only the original work in this repository:
+the outils/ folder, README.md and the repository configuration files.
+It does NOT cover the SD/ folder (R4.dat, including the patched version,
+R4iMenu/, skins, font, cheat database). Those files remain the property of
+their respective authors and rights holders. No rights are granted for them.
+
+Demande de retrait / Takedown requests:
+https://github.com/realdev-fr/r4imax-unlocked/issues
+
+------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 realdev-fr
