@@ -1,0 +1,12 @@
+# Jeux, sauvegardes et traces personnelles : ne jamais publier
+*.nds
+*.NDS
+*.sav
+*.SAV
+*.ba[0-9]
+DEMON.SYS
+SWRESET.SYS
+
+# macOS
+.DS_Store
+._*
