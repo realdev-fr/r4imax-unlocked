@@ -1,120 +1,120 @@
-# R4iMax unlocked : firmware V4.5 sans date d'expiration
+# R4iMax unlocked: V4.5 firmware without the expiry date
 
-**Français** | [English](README.en.md)
+**English** | [Français](README.fr.md)
 
-La R4iMax est une carte pour Nintendo DS/3DS dont le site officiel n'existe plus. Son dernier firmware, la V4.5, cesse de fonctionner après le **2 septembre 2019**, et aucune mise à jour n'est disponible. Ce dépôt fournit ce firmware corrigé, qui fonctionne à la date du jour.
+The R4iMax is a flashcart for the Nintendo DS/3DS whose official website no longer exists. Its last firmware, V4.5, stops working after **2 September 2019**, and no update is available. This repository provides a corrected version of that firmware, which works with today's date.
 
-## Est-ce la bonne carte ?
+## Is this the right cart?
 
-Ce firmware est prévu pour la carte dont l'étiquette indique **« R4 MAX / Revolution for DS / www.r4imax.com »**. Elle utilise un noyau de type DSTTi « DEMON » et démarre sur un fichier nommé `R4.dat`.
+This firmware is meant for the cart whose label reads **"R4 MAX / Revolution for DS / www.r4imax.com"**. It uses a DSTTi "DEMON" type kernel and boots from a file named `R4.dat`.
 
-Beaucoup de cartes R4 se ressemblent sans être compatibles. Le firmware **Ace3DS+** (`_ds_menu.dat`), par exemple, ne convient pas à celle-ci : il affiche « ? MENU » ou « No SD Card ».
+Many R4 carts look alike without being compatible. The **Ace3DS+** firmware (`_ds_menu.dat`), for example, does not suit this one: it shows "? MENU" or "No SD Card".
 
 ## Installation
 
-1. Sauvegarder le contenu de la carte SD.
-2. Vider la carte SD. Sur Mac, supprimer aussi ses fichiers de la Corbeille, sinon ils occupent toujours la place.
-3. Copier le **contenu** du dossier [`SD/`](SD) à la racine de la carte.
-4. Créer un dossier `Games` et y placer ses propres jeux `.nds`, avec leur sauvegarde `.sav` du même nom.
-5. Laisser la console à la date du jour et lancer la carte.
+1. Back up the contents of the SD card.
+2. Empty the SD card. On a Mac, also remove its files from the Trash, otherwise they still take up space.
+3. Copy the **contents** of the [`SD/`](SD) folder to the root of the card.
+4. Create a `Games` folder and put your own `.nds` games in it, each with its `.sav` save file of the same name.
+5. Leave the console set to today's date and launch the cart.
 
-**Format de la carte :** FAT32 avec des blocs de **32 Ko**. Éviter le formatage par l'Utilitaire de disque du Mac : sur une carte de 4 Go, il crée des blocs de 4 Ko, et le firmware ne démarrait plus dans l'émulateur.
+**Card format:** FAT32 with **32 KB** clusters. Avoid formatting with Disk Utility on a Mac: on a 4 GB card it creates 4 KB clusters, and the firmware no longer started in the emulator.
 
-**Jeu sans sauvegarde :** dans l'émulateur, un jeu sans fichier `.sav` se bloque au lancement, y compris avec le firmware d'origine. Ce point n'a pas été vérifié sur la console. En cas de blocage, créer une sauvegarde vide de 512 Ko :
+**Game without a save file:** in the emulator, a game with no `.sav` file hangs at launch, with the original firmware too. This has not been checked on the console. If it hangs, create an empty 512 KB save:
 
 ```bash
-head -c 524288 /dev/zero > "Nom du jeu.sav"
+head -c 524288 /dev/zero > "Game name.sav"
 ```
 
-## Ce qui a été modifié
+## What was changed
 
-Quatre endroits de `R4.dat`, soit 10 octets différents. Le reste du fichier est identique à l'original.
+Four places in `R4.dat`, 10 differing bytes in total. The rest of the file is identical to the original.
 
-| Position dans le fichier | Adresse en mémoire | Avant | Après | Rôle |
+| File offset | Memory address | Before | After | Purpose |
 |---|---|---|---|---|
-| `0x065CC` | `0x020063CC` | `13 00 00 9A` | `13 00 00 EA` | Date, contrôle 1 : la liste des jeux n'est plus vidée |
-| `0x1EE64` | `0x0201EC64` | `F2 04 00 8A` | `00 00 A0 E1` | Date, contrôle 2 : le message rouge ne s'affiche plus |
-| `0x495F4` | `0x020493F4` | `61 F5` | `5E FC` | Somme de contrôle du programme (codée) |
-| `0x495FA` | `0x020493FA` | `66 50 1E` | `B0 72 B5` | Somme de contrôle de la table elle-même |
+| `0x065CC` | `0x020063CC` | `13 00 00 9A` | `13 00 00 EA` | Date, check 1: the game list is no longer emptied |
+| `0x1EE64` | `0x0201EC64` | `F2 04 00 8A` | `00 00 A0 E1` | Date, check 2: the red message no longer appears |
+| `0x495F4` | `0x020493F4` | `61 F5` | `5E FC` | Program checksum (encoded) |
+| `0x495FA` | `0x020493FA` | `66 50 1E` | `B0 72 B5` | Checksum of the table itself |
 
-| Fichier | SHA-256 |
+| File | SHA-256 |
 |---|---|
-| `R4.dat` V4.5 d'origine | `5ef7990fe0a750648482e49ea75b13d462bae7d8141a90899a106de34da977c5` |
-| `R4.dat` corrigé | `f1f701abaf77e0e088e2d9c5da2a8de68853c918848157706f83fe49a3ef0454` |
+| Original V4.5 `R4.dat` | `5ef7990fe0a750648482e49ea75b13d462bae7d8141a90899a106de34da977c5` |
+| Corrected `R4.dat` | `f1f701abaf77e0e088e2d9c5da2a8de68853c918848157706f83fe49a3ef0454` |
 
-### Recréer le fichier soi-même
+### Rebuilding the file yourself
 
-Le script vérifie l'original, applique les quatre modifications, puis contrôle le résultat :
+The script checks the original, applies the four changes, then verifies the result (its messages are in French):
 
 ```bash
 python3 outils/corriger_R4dat.py R4.dat R4_corrige.dat
 ```
 
-Pour vérifier les fichiers du dépôt :
+To verify the files in this repository:
 
 ```bash
 shasum -a 256 -c SHA256SUMS
 ```
 
-## Comment la solution a été trouvée
+## How the solution was found
 
-L'analyse a combiné le désassemblage du code ARM9 et ARM7, puis un petit émulateur DS écrit pour l'occasion, qui exécute le firmware avec une image de carte SD.
+The analysis combined disassembly of the ARM9 and ARM7 code with a small DS emulator written for the occasion, which runs the firmware against an SD card image.
 
-| Version | Modification ajoutée | Résultat sur la console |
+| Version | Change added | Result on the console |
 |---|---|---|
-| v1 | contrôle de date 1 | message rouge d'expiration |
-| v2 | contrôle de date 2 | blocage sur « Loading » |
-| v3 | somme de contrôle du programme | blocage sur « Loading » |
-| **v4** | somme de contrôle de la table | **menu, liste des jeux et lancement d'un jeu** |
+| v1 | date check 1 | red expiry message |
+| v2 | date check 2 | stuck on "Loading" |
+| v3 | program checksum | stuck on "Loading" |
+| **v4** | table checksum | **menu, game list and game launch** |
 
-### Les deux protections anti-modification
+### The two anti-tamper protections
 
-1. **Somme du programme.** Au démarrage, le processeur ARM7 calcule un CRC16 du programme ARM9. Le résultat est comparé à une valeur codée dans une table située en `0x020493F0`. S'il diffère, la mémoire est effacée ou le programme entre dans une boucle sans fin. La valeur attendue passe de `0x665D` à `0xE1BF`.
-2. **Somme de la table.** La table contient aussi, à la position +10, une somme de 3 octets calculée sur ses propres valeurs. Elle est vérifiée en `0x0201D600`. La v3 modifiait la table sans mettre à jour cette somme, d'où le blocage. Elle passe de `0x1E5066` à `0xB572B0`.
+1. **Program checksum.** At startup, the ARM7 processor computes a CRC16 of the ARM9 program. The result is compared with an encoded value stored in a table at `0x020493F0`. If it differs, memory is wiped or the program enters an endless loop. The expected value changes from `0x665D` to `0xE1BF`.
+2. **Table checksum.** At offset +10, the table also holds a 3-byte checksum computed from its own values. It is verified at `0x0201D600`. v3 modified the table without updating this checksum, hence the hang. It changes from `0x1E5066` to `0xB572B0`.
 
-Toute nouvelle modification du programme oblige donc à recalculer la première somme, **puis** la seconde.
+Any further change to the program therefore requires recomputing the first checksum, **then** the second.
 
-### L'erreur `disk errcode=-81`
+### The `disk errcode=-81` error
 
-Après le déblocage, un jeu refusait encore de se lancer avec ce message. La date n'était pas en cause : le chargeur n'accepte que les jeux coupés en **16 morceaux au maximum** sur la carte. La corbeille de la SD occupait près de 2 Go et l'espace restant était très fragmenté. Vider entièrement la carte, puis tout recopier, a réglé le problème.
+After the unlock, one game still refused to launch with this message. The date was not the cause: the loader only accepts games split into **16 pieces at most** on the card. The SD card's trash took up nearly 2 GB and the remaining space was heavily fragmented. Emptying the card completely, then copying everything back, solved the problem.
 
-## Dépannage
+## Troubleshooting
 
-| À l'écran | Cause | Solution |
+| On screen | Cause | Solution |
 |---|---|---|
-| Message rouge sur la date | `R4.dat` d'origine | Utiliser celui de ce dépôt |
-| Bloqué sur « Loading » | `R4.dat` modifié sans corriger les deux sommes | Utiliser celui de ce dépôt |
-| `disk errcode=-81` | Jeu trop morcelé sur la carte SD | Vider la carte, corbeille comprise, puis recopier |
-| « ? MENU » ou « No SD Card » | Firmware Ace3DS+ | Installer ce firmware |
+| Red message about the date | Original `R4.dat` | Use the one from this repository |
+| Stuck on "Loading" | `R4.dat` modified without fixing both checksums | Use the one from this repository |
+| `disk errcode=-81` | Game too fragmented on the SD card | Empty the card, trash included, then copy again |
+| "? MENU" or "No SD Card" | Ace3DS+ firmware | Install this firmware |
 
-## Ce qui a été testé
+## What was tested
 
-**Sur une vraie console** (3DS XL, 26 décembre 2026) :
-- démarrage à la date du jour, menu et liste des jeux ;
-- lancement de Mario Kart DS et lecture de sa sauvegarde ;
-- enregistrement d'une nouvelle progression, retrouvée après avoir éteint puis relancé la console ;
-- les fichiers du dossier `SD/` tels qu'ils sont publiés, y compris le `DEMON0.SYS` vide et sans `R4I.SAV`.
+**On a real console** (3DS XL, 26 December 2026):
+- startup with today's date, menu and game list;
+- launching Mario Kart DS and reading its save;
+- saving new progress, still there after turning the console off and on again;
+- the files in the `SD/` folder as published, including the empty `DEMON0.SYS` and without `R4I.SAV`.
 
-**Dans l'émulateur seulement :** démarrage aux dates de 2027 et 2035. L'émulateur suppose que la carte répond correctement et s'arrête au moment où le jeu prend la main.
+**In the emulator only:** startup with dates in 2027 and 2035. The emulator assumes the cart answers correctly and stops at the point where the game takes over.
 
-**Pas encore confirmé :**
-- les autres jeux et les autres modèles de console ;
-- une installation sur une carte entièrement vide. Pendant le test, `DEMON.SYS`, `SWRESET.SYS` et le lecteur Moonshell, absents de ce dépôt, étaient encore sur la carte.
+**Not confirmed yet:**
+- other games and other console models;
+- installation on a completely empty card. During the test, `DEMON.SYS`, `SWRESET.SYS` and the Moonshell player, which are not in this repository, were still on the card.
 
-## Ce qui n'est pas dans le dépôt
+## What is not in this repository
 
-- **Aucun jeu ni aucune sauvegarde.**
-- `DEMON0.SYS` d'origine : la carte y laisse des morceaux du dernier jeu lancé. Il est remplacé par un fichier vide de même taille.
-- `SWRESET.SYS`, `DEMON.SYS` et `R4I.SAV` : ils gardent la trace des jeux utilisés.
-- `up3dsv30.nds` et `up3dsv62.nds` : ils semblent mettre à jour la carte elle-même. Ils n'ont jamais été lancés, et il est déconseillé de le faire sans savoir ce qu'ils font.
+- **No games and no saves.**
+- The original `DEMON0.SYS`: the cart leaves pieces of the last launched game in it. It is replaced with an empty file of the same size.
+- `SWRESET.SYS`, `DEMON.SYS` and `R4I.SAV`: they keep a trace of the games used.
+- `up3dsv30.nds` and `up3dsv62.nds`: they appear to update the cart itself. They were never run, and running them without knowing what they do is not recommended.
 
-## Licence et avertissement
+## License and disclaimer
 
-| Contenu | Droits |
+| Content | Rights |
 |---|---|
-| `outils/`, `README.md`, `README.en.md` | [Licence MIT](LICENSE) : réutilisation libre en conservant la mention de l'auteur |
-| `SD/` (firmware, même corrigé, menu, thèmes, police, base de codes) | Propriété de leurs auteurs respectifs, **aucune licence accordée** |
+| `outils/`, `README.md`, `README.fr.md` | [MIT License](LICENSE): free to reuse as long as the author notice is kept |
+| `SD/` (firmware, even corrected, menu, skins, font, cheat database) | Property of their respective authors, **no license granted** |
 
-Les fichiers de `SD/` sont fournis pour que les cartes déjà achetées continuent de fonctionner après la disparition de l'éditeur. Un ayant droit peut demander leur retrait en ouvrant un [ticket](https://github.com/realdev-fr/r4imax-unlocked/issues).
+The files in `SD/` are provided so that carts people already bought keep working now that the publisher is gone. A rights holder can request their removal by opening an [issue](https://github.com/realdev-fr/r4imax-unlocked/issues).
 
-Projet indépendant, sans lien avec R4iMax ni Nintendo. À utiliser à ses propres risques, avec des jeux que l'on possède. Analyse réalisée avec l'aide de Claude Code.
+Independent project, not affiliated with R4iMax or Nintendo. Use at your own risk, with games you own. Analysis carried out with the help of Claude Code.
