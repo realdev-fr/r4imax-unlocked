@@ -91,19 +91,20 @@ Après le déblocage, un jeu refusait encore de se lancer avec ce message. La da
 
 **Sur une vraie console** (3DS XL, 26 décembre 2026) :
 - démarrage à la date du jour, menu et liste des jeux ;
-- lancement d'un jeu et lecture de sa sauvegarde.
+- lancement de Mario Kart DS et lecture de sa sauvegarde ;
+- enregistrement d'une nouvelle progression, retrouvée après avoir éteint puis relancé la console ;
+- les fichiers du dossier `SD/` tels qu'ils sont publiés, y compris le `DEMON0.SYS` vide et sans `R4I.SAV`.
 
 **Dans l'émulateur seulement :** démarrage aux dates de 2027 et 2035. L'émulateur suppose que la carte répond correctement et s'arrête au moment où le jeu prend la main.
 
 **Pas encore confirmé :**
-- l'enregistrement d'une nouvelle progression ;
 - les autres jeux et les autres modèles de console ;
-- le dossier `SD/` exactement tel qu'il est publié. Son `R4.dat` est celui testé sur la console, mais `DEMON0.SYS` a été remplacé par un fichier vide de même taille, `R4I.SAV` et `DEMON.SYS` ont été retirés, et le lecteur Moonshell n'est pas inclus.
+- une installation sur une carte entièrement vide. Pendant le test, `DEMON.SYS`, `SWRESET.SYS` et le lecteur Moonshell, absents de ce dépôt, étaient encore sur la carte.
 
 ## Ce qui n'est pas dans le dépôt
 
 - **Aucun jeu ni aucune sauvegarde.**
-- `DEMON0.SYS` d'origine : la carte y laisse des morceaux du dernier jeu lancé.
+- `DEMON0.SYS` d'origine : la carte y laisse des morceaux du dernier jeu lancé. Il est remplacé par un fichier vide de même taille.
 - `SWRESET.SYS`, `DEMON.SYS` et `R4I.SAV` : ils gardent la trace des jeux utilisés.
 - `up3dsv30.nds` et `up3dsv62.nds` : ils semblent mettre à jour la carte elle-même. Ils n'ont jamais été lancés, et il est déconseillé de le faire sans savoir ce qu'ils font.
 

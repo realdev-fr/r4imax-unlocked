@@ -91,19 +91,20 @@ After the unlock, one game still refused to launch with this message. The date w
 
 **On a real console** (3DS XL, 26 December 2026):
 - startup with today's date, menu and game list;
-- launching a game and reading its save.
+- launching Mario Kart DS and reading its save;
+- saving new progress, still there after turning the console off and on again;
+- the files in the `SD/` folder as published, including the empty `DEMON0.SYS` and without `R4I.SAV`.
 
 **In the emulator only:** startup with dates in 2027 and 2035. The emulator assumes the cart answers correctly and stops at the point where the game takes over.
 
 **Not confirmed yet:**
-- saving new progress;
 - other games and other console models;
-- the `SD/` folder exactly as published. Its `R4.dat` is the one tested on the console, but `DEMON0.SYS` was replaced with an empty file of the same size, `R4I.SAV` and `DEMON.SYS` were removed, and the Moonshell player is not included.
+- installation on a completely empty card. During the test, `DEMON.SYS`, `SWRESET.SYS` and the Moonshell player, which are not in this repository, were still on the card.
 
 ## What is not in this repository
 
 - **No games and no saves.**
-- The original `DEMON0.SYS`: the cart leaves pieces of the last launched game in it.
+- The original `DEMON0.SYS`: the cart leaves pieces of the last launched game in it. It is replaced with an empty file of the same size.
 - `SWRESET.SYS`, `DEMON.SYS` and `R4I.SAV`: they keep a trace of the games used.
 - `up3dsv30.nds` and `up3dsv62.nds`: they appear to update the cart itself. They were never run, and running them without knowing what they do is not recommended.
 
